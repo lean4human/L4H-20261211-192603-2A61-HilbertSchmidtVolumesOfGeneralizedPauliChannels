@@ -24,6 +24,30 @@
           "value": "给出完全正通道区域的双参数希尔伯特–施密特体积，以及附加本征值为零时截面的内在体积。"
         }
       },
+      "review": {
+        "boundary_cases": "The weighted interval includes one and the dimension. At the upper endpoint multiplicity and slice ratio are both one. The maximal endpoint uses the independent coordinates given in Appendix A.",
+        "correspondence": {
+          "conclusion": "The frozen equalities supply candidate absolute volumes for the weighted full region, its intrinsic zero section and the maximal full region. The requested direction is proof of all three equalities.",
+          "correspondence": "The lower bound, weighted and unweighted sums, pointwise upper bounds, Hilbert–Schmidt factors, factorials and finite power sums agree between the README and the target.",
+          "definitions": "The complete positivity regions come from Equations Eight through Ten and Appendix A Equation One. Equations Twelve through Fourteen supply the Hilbert–Schmidt metric and density.",
+          "hypotheses": "The integer dimension is at least two and the basis count is between one and dimension plus one. The physical interpretation uses such a family of mutually unbiased bases when one exists.",
+          "reviewer": "site-review-ncV_W4RBZndn8FwxtRaq0mqEugk_LM1CqcdVFiNnhE4",
+          "scope": "The task evaluates the completely positive trace-preserving channel family and its explicitly requested zero section. Nearby questions concern integration descriptions, exact positivity and entanglement-breaking volumes and other metrics.",
+          "source_statement": "Section Five, Conclusions, second sentence of the final paragraph on page five, asks for channel volumes depending on dimension and basis count, including zero additional eigenvalue."
+        },
+        "dependencies": "Mathlib supplies real numbers, finite sums, factorials and coordinate Lebesgue measure. The fixed Trureturing result on relative volumes provides supporting evidence for the unweighted endpoint.",
+        "domains": "The weighted real coordinate space has a basis coordinate tuple and one real extra coordinate. The section uses the basis tuple, and the maximal model has dimension plus one independent real coordinates.",
+        "evidence": {
+          "audit_sha256": "a73911454c12ff43353a84669906850ced93e605fd79827bbc1223420f542b5a",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8e90cac7b09efedff913ba283f9bac8a2e20a6664a521a5b1b588993f584ed19"
+        },
+        "nonvacuity": "The allowed intervals are inhabited and the origin strictly satisfies each region’s inequalities. The regions are bounded and closed and have positive volume in their stated real coordinate spaces.",
+        "preparer": "site-publication-06f0bab25aa2d50ddc4fc446a4320eba12e1ecb8",
+        "reviewer": "site-review-ncV_W4RBZndn8FwxtRaq0mqEugk_LM1CqcdVFiNnhE4",
+        "source_sha256": "0a3e3b436ff3615c70a68a20bdcccd37090c25911f9c1662211e9da631f4858c",
+        "target_digest": "ecd88a1b2883276ea56ceca859c901de82edf8319d7d661e568945d5d0c03273"
+      },
       "source": {
         "authors": [
           "Katarzyna Siudzińska"
@@ -34,7 +58,7 @@
         "revision": "06f0bab25aa2d50ddc4fc446a4320eba12e1ecb8",
         "sha256": "0a3e3b436ff3615c70a68a20bdcccd37090c25911f9c1662211e9da631f4858c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ecd88a1b2883276ea56ceca859c901de82edf8319d7d661e568945d5d0c03273"
     }
   }
