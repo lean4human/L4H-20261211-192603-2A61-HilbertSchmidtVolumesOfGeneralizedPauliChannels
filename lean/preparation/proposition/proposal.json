@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $d$ and $N$ be integers with $d\\ge 2$ and $1\\le N\\le d+1$. The question concerns the eigenvalue regions of the paper. Their channel interpretation applies when a family of $N$ mutually unbiased bases exists in $\\mathbb C^d$. Write $\\operatorname{Leb}_m$ for Lebesgue measure in $m$ real coordinates and put $a=\\sqrt{d-1}/d$.",
+      "id": "dimension-and-coordinate-model",
+      "lean_fragment": "  ∀ d : ℕ, 2 ≤ d →\n    let dimension : ℝ := d\n    let lowerBound : ℝ := -1 / (dimension - 1)\n    let metricScale : ℝ := Real.sqrt (dimension - 1) / dimension\n    let inverseRoot : ℝ := 1 / Real.sqrt (dimension - 1)\n    let coordinateSum : {m : ℕ} → (Fin m → ℝ) → ℝ :=\n      fun {_} x => Finset.univ.sum x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le N\\le d$, put $r=d+1-N$. Write $x=(x_1,\\ldots,x_N)$ for the basis eigenvalues and $t=\\lambda_{N+1}$ for the additional eigenvalue. Define $s(x,t)=\\sum_{i=1}^N x_i+rt$ and\n$$\nC_{d,N}=\\left\\{(x,t)\\in\\mathbb R^N\\times\\mathbb R:\n-\\frac{1}{d-1}\\le s(x,t)\\le 1+d\\min\\{x_1,\\ldots,x_N,t\\}\\right\\}.\n$$",
+      "id": "weighted-complete-positivity-region",
+      "lean_fragment": "    (∀ n : ℕ, 1 ≤ n → n ≤ d →\n      let extraMultiplicity : ℝ := dimension + 1 - (n : ℝ)\n      let weightedSum (x : Fin n → ℝ) (t : ℝ) : ℝ :=\n        coordinateSum x + extraMultiplicity * t\n      let channelRegion : Set ((Fin n → ℝ) × ℝ) :=\n        {p | lowerBound ≤ weightedSum p.1 p.2 ∧\n          (∀ i, weightedSum p.1 p.2 ≤ 1 + dimension * p.1 i) ∧\n          weightedSum p.1 p.2 ≤ 1 + dimension * p.2}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The full volume is $V_{d,N}=\\sqrt r\\,a^{N+1}\\operatorname{Leb}_{N+1}(C_{d,N})$. For $C^0_{d,N}=\\{x\\in\\mathbb R^N:(x,0)\\in C_{d,N}\\}$, the metric induced on the slice is $a^2\\sum_{i=1}^N dx_i^2$, giving $V^0_{d,N}=a^N\\operatorname{Leb}_N(C^0_{d,N})$.",
+      "id": "full-and-slice-volume-definitions",
+      "lean_fragment": "      let zeroSlice : Set (Fin n → ℝ) :=\n        {x | (x, (0 : ℝ)) ∈ channelRegion}\n      let ratio : ℝ := ((n : ℝ) - 1) / (dimension - 1)\n      (Real.sqrt extraMultiplicity * metricScale ^ (n + 1) *\n          (MeasureTheory.volume channelRegion).toReal =\n        dimension / (Real.sqrt extraMultiplicity * (Nat.factorial (n + 1) : ℝ)) *\n          inverseRoot ^ (n + 1)) ∧\n      (metricScale ^ n * (MeasureTheory.volume zeroSlice).toReal =\n        metricScale ^ n * (dimension / ((dimension - 1) * (Nat.factorial n : ℝ))) *\n          Finset.univ.sum (fun j : Fin n => ratio ^ (j : ℕ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $N=d+1$, the independent coordinates are $x_1,\\ldots,x_{d+1}$. The additional eigenvalue is set to zero by convention. In this case put\n$$\nC_{d,d+1}=\\left\\{x\\in\\mathbb R^{d+1}:\n-\\frac1{d-1}\\le\\sum_{i=1}^{d+1}x_i\\le 1+d\\min_{1\\le i\\le d+1}x_i\\right\\},\n\\qquad\nV_{d,d+1}=a^{d+1}\\operatorname{Leb}_{d+1}(C_{d,d+1}).\n$$",
+      "id": "maximal-complete-positivity-region",
+      "lean_fragment": "    let maximalRegion : Set (Fin (d + 1) → ℝ) :=\n      {x | lowerBound ≤ coordinateSum x ∧\n        ∀ i, coordinateSum x ≤ 1 + dimension * x i}\n    (metricScale ^ (d + 1) * (MeasureTheory.volume maximalRegion).toReal =\n      dimension / (Nat.factorial (d + 1) : ℝ) * inverseRoot ^ (d + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_{d,N}&=\\frac{d}{\\sqrt{d+1-N}\\,(N+1)!}\\left(\\frac{1}{\\sqrt{d-1}}\\right)^{N+1},\\\\",
+      "id": "weighted-full-volume-value",
+      "lean_fragment": "      (Real.sqrt extraMultiplicity * metricScale ^ (n + 1) *\n          (MeasureTheory.volume channelRegion).toReal =\n        dimension / (Real.sqrt extraMultiplicity * (Nat.factorial (n + 1) : ℝ)) *\n          inverseRoot ^ (n + 1)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V^0_{d,N}&=a^N\\frac{d}{(d-1)N!}\\sum_{j=0}^{N-1}\\left(\\frac{N-1}{d-1}\\right)^j,\\\\",
+      "id": "zero-slice-volume-value",
+      "lean_fragment": "      let ratio : ℝ := ((n : ℝ) - 1) / (dimension - 1)\n      (Real.sqrt extraMultiplicity * metricScale ^ (n + 1) *\n          (MeasureTheory.volume channelRegion).toReal =\n        dimension / (Real.sqrt extraMultiplicity * (Nat.factorial (n + 1) : ℝ)) *\n          inverseRoot ^ (n + 1)) ∧\n      (metricScale ^ n * (MeasureTheory.volume zeroSlice).toReal =\n        metricScale ^ n * (dimension / ((dimension - 1) * (Nat.factorial n : ℝ))) *\n          Finset.univ.sum (fun j : Fin n => ratio ^ (j : ℕ))))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "V_{d,d+1}&=\\frac{d}{(d+1)!}\\left(\\frac{1}{\\sqrt{d-1}}\\right)^{d+1}.",
+      "id": "maximal-full-volume-value",
+      "lean_fragment": "    (metricScale ^ (d + 1) * (MeasureTheory.volume maximalRegion).toReal =\n      dimension / (Nat.factorial (d + 1) : ℝ) * inverseRoot ^ (d + 1)) ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-06f0bab25aa2d50ddc4fc446a4320eba12e1ecb8",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition encodes the spectral inequalities and Hilbert–Schmidt densities and states candidate exact volumes for the full regions and the sections with zero additional eigenvalue.",
+      "credit": "Katarzyna Siudzińska posed the two-parameter volume problem in the conclusions of Geometry of generalized Pauli channels in 2020. She gave the complete positivity conditions and metric and obtained the three-basis volume through its ratio to the positivity bound. This formulation supplies the general closed forms for verification.",
+      "motivation": "The Hilbert–Schmidt volume measures the size of the completely positive family in real eigenvalue coordinates. The question asks how it depends on dimension and basis count and includes the intrinsic volume where the additional eigenvalue is zero.",
+      "statement": "Compute the Hilbert–Schmidt volumes of the complete positivity regions of trace-preserving generalized Pauli maps as functions of the dimension and the number of mutually unbiased bases. Include the intrinsic volume of the slice where the additional eigenvalue is zero.\n\nFor $1\\le N\\le d$, put $r=d+1-N$. Write $x=(x_1,\\ldots,x_N)$ for the basis eigenvalues and $t=\\lambda_{N+1}$ for the additional eigenvalue. Define $s(x,t)=\\sum_{i=1}^N x_i+rt$ and\n$$\nC_{d,N}=\\left\\{(x,t)\\in\\mathbb R^N\\times\\mathbb R:\n-\\frac{1}{d-1}\\le s(x,t)\\le 1+d\\min\\{x_1,\\ldots,x_N,t\\}\\right\\}.\n$$\nThe full volume is $V_{d,N}=\\sqrt r\\,a^{N+1}\\operatorname{Leb}_{N+1}(C_{d,N})$. For $C^0_{d,N}=\\{x\\in\\mathbb R^N:(x,0)\\in C_{d,N}\\}$, the metric induced on the slice is $a^2\\sum_{i=1}^N dx_i^2$, giving $V^0_{d,N}=a^N\\operatorname{Leb}_N(C^0_{d,N})$.\n\nFor $N=d+1$, the independent coordinates are $x_1,\\ldots,x_{d+1}$. The additional eigenvalue is set to zero by convention. In this case put\n$$\nC_{d,d+1}=\\left\\{x\\in\\mathbb R^{d+1}:\n-\\frac1{d-1}\\le\\sum_{i=1}^{d+1}x_i\\le 1+d\\min_{1\\le i\\le d+1}x_i\\right\\},\n\\qquad\nV_{d,d+1}=a^{d+1}\\operatorname{Leb}_{d+1}(C_{d,d+1}).\n$$\n\nProve the following closed forms for the requested volumes. The first two hold for every $1\\le N\\le d$, including $N=d$ in the zero slice. The last is the volume when $N=d+1$.\n$$\n\\begin{aligned}\nV_{d,N}&=\\frac{d}{\\sqrt{d+1-N}\\,(N+1)!}\\left(\\frac{1}{\\sqrt{d-1}}\\right)^{N+1},\\\\\nV^0_{d,N}&=a^N\\frac{d}{(d-1)N!}\\sum_{j=0}^{N-1}\\left(\\frac{N-1}{d-1}\\right)^j,\\\\\nV_{d,d+1}&=\\frac{d}{(d+1)!}\\left(\\frac{1}{\\sqrt{d-1}}\\right)^{d+1}.\n\\end{aligned}\n$$",
+      "title": "Hilbert–Schmidt volumes of generalized Pauli channels"
+    },
+    "zh": {
+      "contribution": "冻结命题编码完全正谱条件和希尔伯特–施密特体积密度，给出各个非极大基数下全区域与零截面的待证体积闭式，并给出极大基数的全体积闭式。",
+      "credit": "Katarzyna Siudzińska 在二〇二〇年的《广义泡利通道的几何》结论中提出双参数体积问题，给出完全正条件和度量，并通过与正性上界的比值求得三个基的全体积。本次形式化给出一般情形的待证闭式。",
+      "motivation": "希尔伯特–施密特体积衡量实本征值坐标中完全正通道族的大小。原文询问它怎样随维数与相互无偏基的个数变化，并点名附加本征值为零的情形。",
+      "statement": "求保持迹的广义泡利映射的完全正区域的希尔伯特–施密特体积，写成维数和相互无偏基个数的函数。同时求附加本征值为零时截面本身的体积。\n\n当 $1\\le N\\le d$ 时，令 $r=d+1-N$。记 $x=(x_1,\\ldots,x_N)$ 为各基所对应的本征值，$t=\\lambda_{N+1}$ 为附加本征值。令 $s(x,t)=\\sum_{i=1}^N x_i+rt$，并定义\n$$\nC_{d,N}=\\left\\{(x,t)\\in\\mathbb R^N\\times\\mathbb R:\n-\\frac{1}{d-1}\\le s(x,t)\\le 1+d\\min\\{x_1,\\ldots,x_N,t\\}\\right\\}.\n$$\n全区域的体积为 $V_{d,N}=\\sqrt r\\,a^{N+1}\\operatorname{Leb}_{N+1}(C_{d,N})$。对截面 $C^0_{d,N}=\\{x\\in\\mathbb R^N:(x,0)\\in C_{d,N}\\}$，诱导度量为 $a^2\\sum_{i=1}^N dx_i^2$，故其体积为 $V^0_{d,N}=a^N\\operatorname{Leb}_N(C^0_{d,N})$。\n\n当 $N=d+1$ 时，独立坐标为 $x_1,\\ldots,x_{d+1}$。按原文的约定将附加本征值置零。这时令\n$$\nC_{d,d+1}=\\left\\{x\\in\\mathbb R^{d+1}:\n-\\frac1{d-1}\\le\\sum_{i=1}^{d+1}x_i\\le 1+d\\min_{1\\le i\\le d+1}x_i\\right\\},\n\\qquad\nV_{d,d+1}=a^{d+1}\\operatorname{Leb}_{d+1}(C_{d,d+1}).\n$$\n\n证明所求体积的下列闭式。前两式适用于所有 $1\\le N\\le d$，零截面公式涵盖 $N=d$。末式给出 $N=d+1$ 时的体积。\n$$\n\\begin{aligned}\nV_{d,N}&=\\frac{d}{\\sqrt{d+1-N}\\,(N+1)!}\\left(\\frac{1}{\\sqrt{d-1}}\\right)^{N+1},\\\\\nV^0_{d,N}&=a^N\\frac{d}{(d-1)N!}\\sum_{j=0}^{N-1}\\left(\\frac{N-1}{d-1}\\right)^j,\\\\\nV_{d,d+1}&=\\frac{d}{(d+1)!}\\left(\\frac{1}{\\sqrt{d-1}}\\right)^{d+1}.\n\\end{aligned}\n$$",
+      "title": "广义泡利通道的希尔伯特–施密特体积"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-192603-2A61-HilbertSchmidtVolumesOfGeneralizedPauliChannels",
+  "review_scope": {
+    "boundary_cases": "The weighted interval includes one and the dimension. At the upper endpoint multiplicity and slice ratio are both one. The maximal endpoint uses the independent coordinates given in Appendix A.",
+    "correspondence": {
+      "conclusion": "The frozen equalities supply candidate absolute volumes for the weighted full region, its intrinsic zero section and the maximal full region. The requested direction is proof of all three equalities.",
+      "correspondence": "The lower bound, weighted and unweighted sums, pointwise upper bounds, Hilbert–Schmidt factors, factorials and finite power sums agree between the README and the target.",
+      "definitions": "The complete positivity regions come from Equations Eight through Ten and Appendix A Equation One. Equations Twelve through Fourteen supply the Hilbert–Schmidt metric and density.",
+      "hypotheses": "The integer dimension is at least two and the basis count is between one and dimension plus one. The physical interpretation uses such a family of mutually unbiased bases when one exists.",
+      "reviewer": "site-review-ncV_W4RBZndn8FwxtRaq0mqEugk_LM1CqcdVFiNnhE4",
+      "scope": "The task evaluates the completely positive trace-preserving channel family and its explicitly requested zero section. Nearby questions concern integration descriptions, exact positivity and entanglement-breaking volumes and other metrics.",
+      "source_statement": "Section Five, Conclusions, second sentence of the final paragraph on page five, asks for channel volumes depending on dimension and basis count, including zero additional eigenvalue."
+    },
+    "dependencies": "Mathlib supplies real numbers, finite sums, factorials and coordinate Lebesgue measure. The fixed Trureturing result on relative volumes provides supporting evidence for the unweighted endpoint.",
+    "domains": "The weighted real coordinate space has a basis coordinate tuple and one real extra coordinate. The section uses the basis tuple, and the maximal model has dimension plus one independent real coordinates.",
+    "nonvacuity": "The allowed intervals are inhabited and the origin strictly satisfies each region’s inequalities. The regions are bounded and closed and have positive volume in their stated real coordinate spaces.",
+    "preparer": "site-publication-06f0bab25aa2d50ddc4fc446a4320eba12e1ecb8",
+    "reviewer": "site-review-ncV_W4RBZndn8FwxtRaq0mqEugk_LM1CqcdVFiNnhE4",
+    "source_sha256": "0a3e3b436ff3615c70a68a20bdcccd37090c25911f9c1662211e9da631f4858c",
+    "target_digest": "ecd88a1b2883276ea56ceca859c901de82edf8319d7d661e568945d5d0c03273"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Katarzyna Siudzińska"
+    ],
+    "locator": "Page five, Section Five, Conclusions, final paragraph, second sentence. The complete positivity region and the metric are on page two in Equations Ten and Twelve through Fourteen. The maximal case uses Equation A One on page six.",
+    "path": "README.md",
+    "prior_credit": "Siudzińska posed the volume question, specified the complete positivity conditions and the metric, and computed the three-basis case of the full channel volume from its ratio to the positivity bound.",
+    "revision": "06f0bab25aa2d50ddc4fc446a4320eba12e1ecb8",
+    "sha256": "0a3e3b436ff3615c70a68a20bdcccd37090c25911f9c1662211e9da631f4858c"
+  },
+  "source_digest": "0a3e3b436ff3615c70a68a20bdcccd37090c25911f9c1662211e9da631f4858c",
+  "sources": {
+    "README.md": {
+      "sha256": "0a3e3b436ff3615c70a68a20bdcccd37090c25911f9c1662211e9da631f4858c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ d : ℕ, 2 ≤ d →\n    let dimension : ℝ := d\n    let lowerBound : ℝ := -1 / (dimension - 1)\n    let metricScale : ℝ := Real.sqrt (dimension - 1) / dimension\n    let inverseRoot : ℝ := 1 / Real.sqrt (dimension - 1)\n    let coordinateSum : {m : ℕ} → (Fin m → ℝ) → ℝ :=\n      fun {_} x => Finset.univ.sum x\n    let maximalRegion : Set (Fin (d + 1) → ℝ) :=\n      {x | lowerBound ≤ coordinateSum x ∧\n        ∀ i, coordinateSum x ≤ 1 + dimension * x i}\n    (metricScale ^ (d + 1) * (MeasureTheory.volume maximalRegion).toReal =\n      dimension / (Nat.factorial (d + 1) : ℝ) * inverseRoot ^ (d + 1)) ∧\n    (∀ n : ℕ, 1 ≤ n → n ≤ d →\n      let extraMultiplicity : ℝ := dimension + 1 - (n : ℝ)\n      let weightedSum (x : Fin n → ℝ) (t : ℝ) : ℝ :=\n        coordinateSum x + extraMultiplicity * t\n      let channelRegion : Set ((Fin n → ℝ) × ℝ) :=\n        {p | lowerBound ≤ weightedSum p.1 p.2 ∧\n          (∀ i, weightedSum p.1 p.2 ≤ 1 + dimension * p.1 i) ∧\n          weightedSum p.1 p.2 ≤ 1 + dimension * p.2}\n      let zeroSlice : Set (Fin n → ℝ) :=\n        {x | (x, (0 : ℝ)) ∈ channelRegion}\n      let ratio : ℝ := ((n : ℝ) - 1) / (dimension - 1)\n      (Real.sqrt extraMultiplicity * metricScale ^ (n + 1) *\n          (MeasureTheory.volume channelRegion).toReal =\n        dimension / (Real.sqrt extraMultiplicity * (Nat.factorial (n + 1) : ℝ)) *\n          inverseRoot ^ (n + 1)) ∧\n      (metricScale ^ n * (MeasureTheory.volume zeroSlice).toReal =\n        metricScale ^ n * (dimension / ((dimension - 1) * (Nat.factorial n : ℝ))) *\n          Finset.univ.sum (fun j : Fin n => ratio ^ (j : ℕ))))\n",
+    "state": "preparing",
+    "target_digest": "ecd88a1b2883276ea56ceca859c901de82edf8319d7d661e568945d5d0c03273"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Dimension two is included. The weighted branch includes counts one and the dimension, and the maximal branch covers dimension plus one.",
+      "clause": "dimension-and-coordinate-model",
+      "conclusion": "The maximal branch and the universally quantified weighted branch jointly cover the stated parameter range.",
+      "definitions": "The common scale divides the square root of dimension minus one by the dimension. The finite sum is over all real coordinates in the specified space.",
+      "dependencies": "Lean casts the dimension to the reals before subtraction, division and the square root. The volume factors implement the Hilbert–Schmidt normalization in the paper.",
+      "hypotheses": "Existence of the given number of mutually unbiased bases governs the channel interpretation of the real coordinate model.",
+      "nonvacuity": "The lower dimension bound and the weighted interval are inhabited, and the origin satisfies all the spectral inequalities strictly.",
+      "quantifiers": "The text uses integers with dimension at least two and basis count from one through dimension plus one. Under these bounds Lean's natural numbers cover the same parameters.",
+      "scope_and_credit": "Siudzińska defines the mutually unbiased bases and the generalized Pauli family on pages one and two. The frozen proposition addresses the abstract spectral volume calculation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count equal to dimension the extra coordinate has unit weight. At count one there are two independent real coordinates.",
+      "clause": "weighted-complete-positivity-region",
+      "conclusion": "Because the dimension is positive, the minimum upper bound is equivalent to the conjunction of the pointwise weak upper bounds.",
+      "definitions": "The real product region uses a weighted sum of the basis coordinates and the extra coordinate times its multiplicity.",
+      "dependencies": "Equations Eight through Ten determine the eigenvalues, weights and spectral inequalities. Trace preservation is built into the paper's parametrization.",
+      "hypotheses": "The count bound makes the extra multiplicity at least one. The lower bound is the negative reciprocal of dimension minus one.",
+      "nonvacuity": "The origin satisfies the lower bound and all upper bounds strictly, giving a full-dimensional neighborhood within the region.",
+      "quantifiers": "For each admissible dimension and each positive count through the dimension, the upper inequality ranges over all the basis eigenvalues and the extra eigenvalue.",
+      "scope_and_credit": "The paper supplies the complete positivity characterization. The reviewed clause uses it to define the region whose volume the original question asks to evaluate.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The induced density applies to both endpoints of the weighted count interval. The maximal branch has its own independent full measure.",
+      "clause": "full-and-slice-volume-definitions",
+      "conclusion": "The two volume expressions multiply ordinary real coordinate measure by the appropriate Hilbert–Schmidt density. The zero slice is measured in its own coordinates.",
+      "definitions": "The full density uses the square root of the multiplicity and the scale to the power of the full coordinate count. The slice density uses the scale to its intrinsic dimension.",
+      "dependencies": "Equation Thirteen gives the full density. Restricting Equation Twelve to zero additional coordinate removes the corresponding squared differential.",
+      "hypotheses": "The slice fixes the extra eigenvalue at zero and retains all the complete positivity bounds, including the extra-coordinate upper bound evaluated at zero.",
+      "nonvacuity": "Both regions have interior in their respective coordinate spaces at the origin. The spectral inequalities constrain their coordinates to a bounded box.",
+      "quantifiers": "The full measure uses one coordinate per basis plus the extra one. The slice uses one coordinate per basis throughout the weighted branch.",
+      "scope_and_credit": "Siudzińska gives the metric and explicitly asks about zero additional eigenvalue. The frozen proposition specifies the induced metric interpretation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The maximal convention removes the redundant degree of freedom. The weighted case at count equal to dimension has unit extra multiplicity and represents the same full region.",
+      "clause": "maximal-complete-positivity-region",
+      "conclusion": "The pointwise weak inequalities encode the minimum in Appendix A, and the volume factor is the one in Equation Fourteen.",
+      "definitions": "The coordinate sum is unweighted, and the full Hilbert–Schmidt density is the scale to the power of dimension plus one.",
+      "dependencies": "Equation Fourteen specifies the maximal density and Appendix A Equation One fixes the spectral region in the finite real product.",
+      "hypotheses": "The lower bound remains the same negative reciprocal, and the upper bound uses the minimum of precisely the independent coordinates.",
+      "nonvacuity": "The origin satisfies the maximal constraints strictly. Their bounded spectral coordinate region gives finite measure.",
+      "quantifiers": "The branch uses the maximal count in each dimension and imposes the upper inequality for every independent basis eigenvalue.",
+      "scope_and_credit": "The author gives the maximal region and density. The frozen formulation includes this endpoint in the requested evaluation over basis counts.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count one the full dimension is two. At count equal to dimension the multiplicity factor becomes one, and the full formula agrees with the maximal branch.",
+      "clause": "weighted-full-volume-value",
+      "conclusion": "The right-hand side multiplies the resulting real quotient by the inverse-root power with exponent equal to the basis count plus one.",
+      "definitions": "The left measures the full weighted region. The denominator on the right is the product of the square root of the multiplicity and the factorial of the full coordinate count.",
+      "dependencies": "Equations Ten and Thirteen specify the region and its measure. Equations Twenty-One and Thirty give the three-basis instance for dimensions at least three.",
+      "hypotheses": "The lower dimension bound, positive multiplicity and factorial positivity ensure all denominators in this identity are positive.",
+      "nonvacuity": "The full weighted region is bounded and contains an open neighborhood of the origin, giving a finite positive volume.",
+      "quantifiers": "The first displayed identity holds for every admissible dimension and every positive count at most that dimension.",
+      "scope_and_credit": "Siudzińska asks for the general two-parameter volume. The freeze supplies a candidate closed form beyond the special cases of the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At count one the sum consists of the exponent-zero term, which is one. At count equal to dimension the ratio is one and the sum equals the count.",
+      "clause": "zero-slice-volume-value",
+      "conclusion": "The volume is intrinsic to the section. Lean's finite index produces the displayed natural exponents, with real ratio equal to basis count minus one divided by dimension minus one.",
+      "definitions": "The left uses the induced density on the zero section. The right uses that same scale power, the dimension over the product of dimension minus one and the basis-count factorial, and the finite geometric sum.",
+      "dependencies": "The clause uses Equation Ten evaluated at zero, the restricted metric from Equation Twelve, and the natural index range represented by Fin.",
+      "hypotheses": "The section inherits the complete positivity constraints at zero extra eigenvalue. The dimension bound makes the ratio denominator positive.",
+      "nonvacuity": "The origin lies in the relative interior and the section is bounded, so its intrinsic real coordinate measure is finite and positive.",
+      "quantifiers": "The second equality holds over the same count interval. The finite sum runs from exponent zero through one less than the basis count.",
+      "scope_and_credit": "The author explicitly mentions zero additional eigenvalue in the conclusions. The freeze specifies the intrinsic measure and the candidate closed form.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension two is included. When the weighted count equals the dimension the matching coordinate count and unit multiplicity give the same full volume expression.",
+      "clause": "maximal-full-volume-value",
+      "conclusion": "The equality gives the absolute volume, with factorial argument and inverse-root exponent both equal to dimension plus one.",
+      "definitions": "The scale power times the maximal region's Lebesgue measure is equated to dimension over the factorial of the coordinate count, multiplied by the inverse-root power.",
+      "dependencies": "The maximal density and spectral region are in Equation Fourteen and Appendix A Equation One. The earlier unweighted ratio and the box normalization also imply this volume formula.",
+      "hypotheses": "The dimension bound gives a positive square root denominator, and only independent coordinates with unit weight enter the maximal region.",
+      "nonvacuity": "The maximal region is bounded and the strict inequalities at the origin give positive full-dimensional volume.",
+      "quantifiers": "The maximal identity is asserted once per dimension for every dimension at least two.",
+      "scope_and_credit": "The paper gives and conjectures special-case ratios. The fixed result on those ratios supports the endpoint of the present broader question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8e90cac7b09efedff913ba283f9bac8a2e20a6664a521a5b1b588993f584ed19",
+  "repository": "lean4human/L4H-20261211-192603-2A61-HilbertSchmidtVolumesOfGeneralizedPauliChannels",
+  "reviewer_operation": "site-review-ncV_W4RBZndn8FwxtRaq0mqEugk_LM1CqcdVFiNnhE4",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Siudzińska’s second sentence in the final paragraph of Section Five on page five asks for channel volumes as both the dimension and basis count vary, including zero extra eigenvalue. The completely positive trace-preserving family is the channel class of Section Four. Each positive admissible count falls in the weighted or maximal branch. The freeze specifies the zero section by the induced metric, assigns volume to each applicable real coordinate region and fixes three proposed equalities for the requested values. The ratios in Section Four and their later formalization address special cases or further subclasses. The frozen equalities specify the candidate answers to the independent source question.",
+  "source_digest": "0a3e3b436ff3615c70a68a20bdcccd37090c25911f9c1662211e9da631f4858c",
+  "target_id": "proposition"
+}
